@@ -1,0 +1,515 @@
+/* ==========================================================================
+   1. VARIABLES DE MARCA (SISTEMA DE COLOR 60-30-10 Y TIPOGRAFÍAS)
+   ========================================================================== */
+:root {
+  /* Colores */
+  --color-dominante: #1a2b3c; /* Azul Noche (60% - Fondos generales) */
+  --color-estructural: #3e2723; /* Marrón Ébano / Madera de Galeón */
+  --color-blanco-hueso: #eceff1; /* Texto principal y contrastes claros */
+  --color-cta: #00bfa5; /* Turquesa Marino (Botón de descarga principal) */
+  --color-cta-hover: #008675; /* Turquesa Oscuro para estados activos */
+  --color-oro: #e5a93c; /* Oro Viejo (Títulos y botones secundarios) */
+  --color-oro-hover: #b38024; /* Oro Envejecido para estados activos */
+
+  /* Tipografías */
+  --fuente-arcade: "VT323", monospace;
+  --fuente-titulos: "Poppins", sans-serif;
+  --fuente-cuerpo: "Inter", sans-serif;
+}
+
+/* ==========================================================================
+   2. REINICIO DE ESTILOS Y RESETEO ACCESIBLE
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-dominante);
+  color: var(--color-blanco-hueso);
+  font-family: var(--fuente-cuerpo);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================================================
+   3. ARQUITECTURA DEL CABECERO (HEADER & MENÚ HAMBURGUESA)
+   ========================================================================== */
+.main-header {
+  background-color: var(--color-estructural);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 3px solid var(--color-oro);
+  padding: 10px 16px;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Área del Logotipo e Interactividad Vectorial */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  perspective: 1000px; /* Necesario para el efecto 3D */
+}
+
+.logo-svg {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.6s ease;
+}
+
+/* Animación Interactiva 3D al pasar el cursor (o pulsar en móvil) */
+.logo-area:hover .logo-svg {
+  transform: rotateY(360deg);
+}
+
+.logo-text {
+  font-family: var(--fuente-arcade);
+  font-size: 1.8rem;
+  color: var(--color-blanco-hueso);
+  letter-spacing: 1px;
+}
+
+/* Botón del Menú Hamburguesa */
+.menu-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hamburger {
+  position: relative;
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-blanco-hueso);
+  display: block;
+  transition: background 0.3s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-blanco-hueso);
+  transition:
+    transform 0.3s ease,
+    top 0.3s ease;
+}
+
+.hamburger::before {
+  top: -8px;
+}
+.hamburger::after {
+  top: 8px;
+}
+
+/* Cambios visuales cuando el menú está abierto (Se activará con JS) */
+.menu-toggle.open .hamburger {
+  background: transparent;
+}
+.menu-toggle.open .hamburger::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.menu-toggle.open .hamburger::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* Menú Desplegable Táctil (Por defecto oculto fuera de pantalla) */
+.nav-menu {
+  position: fixed;
+  top: 63px;
+  right: -100%;
+  width: 80%;
+  height: calc(100vh - 63px);
+  background-color: var(--color-estructural);
+  transition: right 0.4s ease;
+  padding: 40px 20px;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.nav-menu.active {
+  right: 0; /* Desplaza el menú hacia adentro */
+}
+
+.nav-menu ul {
+    list-style: none; /* Quita los puntos negros del menú */
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-menu a {
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  display: block;
+  padding: 10px;
+  border-bottom: 1px solid rgba(236, 239, 241, 0.1);
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--color-oro);
+}
+
+/* ==========================================================================
+   4. SECCIONES DE LA PÁGINA (ESTRUCTURA DE COLUMNA MÓVIL PRINCIPAL)
+   ========================================================================== */
+main {
+  margin-top: 63px; /* Evita que el header fijo tape el contenido */
+}
+
+section {
+  padding: 60px 20px;
+  max-width: 600px; /* Estrecha el diseño para simular pantalla móvil */
+  margin: 0 auto; /* Centra la columna principal en el navegador */
+}
+
+h2,
+h3 {
+  font-family: var(--fuente-arcade);
+  font-size: 2.5rem;
+  color: var(--color-oro);
+  margin-bottom: 20px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* Sección Hero (Above the Fold) */
+.hero-section {
+  text-align: center;
+  padding-top: 40px;
+}
+
+.hero-title {
+  font-family: var(--fuente-arcade);
+  font-size: 2.8rem;
+  color: var(--color-oro);
+  line-height: 1.1;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 0px var(--color-estructural);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--color-blanco-hueso);
+  margin-bottom: 30px;
+}
+
+.hero-img,
+.gameplay-img {
+  width: 100%;
+  border: 4px solid var(--color-estructural);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Sección de Misión y Mensajes */
+.info-section {
+  background-color: #152230; /* Un azul noche ligeramente más profundo para dar volumen */
+  border: 2px solid rgba(229, 169, 60, 0.2); /* Borde sutil color Oro Viejo */
+  border-radius: 8px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.section-desc {
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+/* Bloque de Tecnologías */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tech-card {
+  background-color: var(--color-estructural);
+  border: 2px solid var(--color-oro);
+  padding: 15px 5px;
+  text-align: center;
+  font-family: var(--fuente-arcade);
+  font-size: 1.4rem;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   5. BOTONES Y LLAMADAS A LA ACCIÓN (JERARQUÍA DE CONVERSIÓN)
+   ========================================================================== */
+.cta-vertical-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.btn {
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  padding: 16px;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.2s ease,
+    background-color 0.3s ease;
+}
+
+.btn:active {
+  transform: scale(0.98); /* Simula la pulsación física en pantallas táctiles */
+}
+
+/* Botón Nivel 1 - Descargar (Turquesa de Máximo Impacto) */
+.btn-primary {
+  background-color: var(--color-cta);
+  color: var(--color-blanco-hueso);
+  font-family: var(--fuente-arcade); /* Toque arcade para la descarga */
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-cta-hover);
+}
+
+/* Botones Nivel 2 - Soporte (Oro Viejo) */
+.btn-secondary {
+  background-color: var(--color-oro);
+  color: var(
+    --color-estructural
+  ); /* Texto oscuro para asegurar la accesibilidad */
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-oro-hover);
+  color: var(--color-blanco-hueso);
+}
+
+/* ==========================================================================
+   6. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+.main-footer {
+  background-color: var(--color-estructural);
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 3px solid var(--color-oro);
+  font-size: 0.9rem;
+  color: rgba(236, 239, 241, 0.7);
+}
+
+/* ==========================================================================
+   NUEVOS ESTILOS PARA CARRUSELES, GITHUB Y FOOTER SOCIAL
+   ========================================================================== */
+
+/* Carrusel de Estados del Juego (Manual con Flechas) */
+.game-states-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto 0 auto;
+  overflow: hidden;
+  border: 4px solid var(--color-estructural);
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Transición más pulida */
+  width: 100%;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Flechas del Carrusel */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(62, 39, 35, 0.85); /* Madera de galeón traslúcida */
+  border: 2px solid var(--color-oro);
+  color: var(--color-oro);
+  font-size: 1.2rem;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  z-index: 10;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.carousel-btn:hover {
+  background-color: var(--color-oro);
+  color: var(--color-estructural);
+}
+
+.carousel-btn.prev {
+  left: 10px;
+}
+.carousel-btn.next {
+  right: 10px;
+}
+
+/* Carrusel de Tecnologías (Movimiento Continuo Automático) */
+.tech-carousel-container {
+  overflow: hidden;
+  width: 100%;
+  background-color: rgba(62, 39, 35, 0.2);
+  padding: 15px 0;
+  border-top: 2px solid rgba(229, 169, 60, 0.3);
+  border-bottom: 2px solid rgba(229, 169, 60, 0.3);
+  margin-top: 15px;
+}
+
+.tech-carousel-track {
+  display: flex;
+  width: calc(
+    120px * 12
+  ); /* Ajustado para los 12 elementos (original + copia) */
+  animation: scrollInfinito 20s linear infinite;
+}
+
+.tech-item {
+  width: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.tech-item img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.tech-item img:hover {
+  transform: scale(1.15);
+}
+
+/* Animación CSS para el bucle continuo */
+@keyframes scrollInfinito {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-120px * 6));
+  } /* Desplaza exactamente la mitad */
+}
+
+/* Botón Especial de GitHub con Icono Integrado */
+.btn-github {
+  background-color: var(
+    --color-estructural
+  ); /* Marrón Ébano / Madera de Galeón oficial */
+  color: var(--color-blanco-hueso);
+  border: 2px solid var(--color-oro); /* Borde de Oro para resaltar la acción secundaria */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  padding: 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.2s;
+}
+
+.btn-github:hover {
+  background-color: var(--color-oro); /* Invierte colores al pasar el cursor */
+  color: var(--color-estructural);
+}
+
+.btn-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Redes Sociales en el Footer */
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 15px;
+}
+
+.social-link img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.social-link:hover img {
+  transform: translateY(-5px) scale(1.1);
+}
+
+.footer-text {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
